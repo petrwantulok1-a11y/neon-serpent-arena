@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core dark theme with neon accents */
+    --background: 220 20% 4%;
+    --foreground: 210 20% 95%;
+
+    --card: 220 20% 8%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 220 20% 6%;
+    --popover-foreground: 210 20% 95%;
+
+    /* Neon cyan primary */
+    --primary: 187 100% 50%;
+    --primary-foreground: 220 20% 4%;
+
+    /* Deep blue secondary */
+    --secondary: 220 60% 20%;
+    --secondary-foreground: 210 20% 95%;
+
+    --muted: 220 30% 15%;
+    --muted-foreground: 215 20% 55%;
+
+    /* Neon purple accent */
+    --accent: 280 100% 60%;
+    --accent-foreground: 210 20% 95%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 30% 18%;
+    --input: 220 30% 15%;
+    --ring: 187 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom game colors */
+    --neon-cyan: 187 100% 50%;
+    --neon-blue: 210 100% 50%;
+    --neon-purple: 280 100% 60%;
+    --neon-pink: 330 100% 60%;
+    --neon-green: 145 100% 50%;
+    --neon-orange: 30 100% 55%;
+    --neon-red: 0 100% 55%;
+    --neon-yellow: 50 100% 50%;
+
+    /* Glass effects */
+    --glass-bg: 220 20% 8%;
+    --glass-border: 220 30% 25%;
+    
+    /* Game-specific */
+    --score-color: 187 100% 50%;
+    --balance-color: 145 100% 50%;
+    --ammo-color: 30 100% 55%;
+    --health-color: 0 100% 55%;
+
+    /* Sidebar - kept for shadcn compatibility */
+    --sidebar-background: 220 20% 6%;
+    --sidebar-foreground: 240 5% 65%;
+    --sidebar-primary: 187 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 20% 12%;
+    --sidebar-accent-foreground: 240 5% 85%;
+    --sidebar-border: 220 30% 18%;
+    --sidebar-ring: 187 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer utilities {
+  /* Neon glow effects */
+  .glow-cyan {
+    box-shadow: 0 0 20px hsl(var(--neon-cyan) / 0.4),
+                0 0 40px hsl(var(--neon-cyan) / 0.2),
+                inset 0 0 20px hsl(var(--neon-cyan) / 0.1);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 20px hsl(var(--neon-purple) / 0.4),
+                0 0 40px hsl(var(--neon-purple) / 0.2),
+                inset 0 0 20px hsl(var(--neon-purple) / 0.1);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 20px hsl(var(--neon-green) / 0.4),
+                0 0 40px hsl(var(--neon-green) / 0.2);
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 10px hsl(var(--neon-cyan) / 0.8),
+                 0 0 20px hsl(var(--neon-cyan) / 0.5),
+                 0 0 40px hsl(var(--neon-cyan) / 0.3);
+  }
+
+  .text-glow-purple {
+    text-shadow: 0 0 10px hsl(var(--neon-purple) / 0.8),
+                 0 0 20px hsl(var(--neon-purple) / 0.5);
+  }
+
+  /* Glass morphism */
+  .glass {
+    background: hsl(var(--glass-bg) / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--glass-border) / 0.5);
+  }
+
+  .glass-strong {
+    background: hsl(var(--glass-bg) / 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border) / 0.6);
+  }
+
+  /* Gradient backgrounds */
+  .gradient-primary {
+    background: linear-gradient(135deg, 
+      hsl(var(--neon-cyan)) 0%, 
+      hsl(var(--neon-blue)) 100%);
+  }
+
+  .gradient-accent {
+    background: linear-gradient(135deg, 
+      hsl(var(--neon-purple)) 0%, 
+      hsl(var(--neon-pink)) 100%);
+  }
+
+  .gradient-radial-dark {
+    background: radial-gradient(ellipse at center, 
+      hsl(220 20% 8%) 0%, 
+      hsl(220 20% 3%) 100%);
+  }
+
+  /* Animations */
+  @keyframes pulse-glow {
+    0%, 100% { 
+      box-shadow: 0 0 20px hsl(var(--neon-cyan) / 0.4),
+                  0 0 40px hsl(var(--neon-cyan) / 0.2);
+    }
+    50% { 
+      box-shadow: 0 0 30px hsl(var(--neon-cyan) / 0.6),
+                  0 0 60px hsl(var(--neon-cyan) / 0.3);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes snake-wave {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-5px) rotate(2deg); }
+    75% { transform: translateY(5px) rotate(-2deg); }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, 
+      transparent, 
+      hsl(var(--neon-cyan) / 0.3), 
+      transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  .animate-snake-wave {
+    animation: snake-wave 2s ease-in-out infinite;
+  }
+
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.5);
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary));
+  }
+}
+
+/* Game canvas styles */
+#game-canvas {
+  display: block;
+  background: hsl(220 20% 3%);
+}
